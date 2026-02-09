@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Menzies New Hire Hub</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #111b2e;
+      --text: #e9f0ff;
+      --muted: #8ea3c7;
+      --border: rgba(255,255,255,.10);
+      --accent: #58a6ff;
+      --accent2: #43d19e;
+      --warn: #ffcc66;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      padding: 26px 18px 14px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: linear-gradient(180deg, rgba(11,18,32,.95), rgba(11,18,32,.85));
+      backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+
+    .wrap { max-width: 1150px; margin: 0 auto; }
+
+    h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: .2px; }
+    .sub { margin: 0; color: var(--muted); line-height: 1.45; }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .topbar { grid-template-columns: 1fr 420px; align-items: center; }
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      transition: .12s;
+      background: rgba(255,255,255,.03);
+    }
+    .chip:hover { border-color: rgba(88,166,255,.6); color: var(--text); }
+
+    .search {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,.25);
+      color: var(--text);
+      outline: none;
+    }
+
+    main { padding: 18px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      grid-column: span 12;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    }
+
+    @media (min-width: 900px) {
+      .span8 { grid-column: span 8; }
+      .span6 { grid-column: span 6; }
+      .span4 { grid-column: span 4; }
+    }
+
+    h2 { margin: 0 0 10px; font-size: 16px; }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+    .links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (min-width: 700px) {
+      .links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .btn {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 14px;
+      padding: 11px 11px;
+      transition: .12s;
+      min-height: 52px;
+    }
+    .btn:hover {
+      border-color: rgba(88,166,255,.65);
+      transform: translateY(-1px);
+    }
+
+    .tag {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pillrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .pill {
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: rgba(255,255,255,.03);
+      font-size: 12px;
+    }
+
+    .checklist {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .checklist li { margin: 6px 0; }
+
+    .twoCol {
+      display: grid;
+      gap: 12px;
+    }
+    @media (min-width: 900px) {
+      .twoCol { grid-template-columns: 1fr 1fr; }
+    }
+
+    footer {
+      padding: 18px;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .note {
+      border-left: 3px solid var(--accent2);
+      padding: 10px 12px;
+      background: rgba(67,209,158,.08);
+      border-radius: 12px;
+      margin-top: 10px;
+      color: var(--text);
+    }
+
+    .warn {
+      border-left: 3px solid var(--warn);
+      padding: 10px 12px;
+      background: rgba(255,204,102,.10);
+      border-radius: 12px;
+      margin-top: 10px;
+      color: var(--text);
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <h1>Menzies New Hire Hub</h1>
+    <p class="sub">Welcome! Use this hub to access training sites, SOPs, org chart, leadership contacts, and day-one essentials.</p>
+
+    <div class="topbar">
+      <nav class="nav" aria-label="Jump links">
+        <a class="chip" href="#training">Training</a>
+        <a class="chip" href="#policies">Policies</a>
+        <a class="chip" href="#boots">Work Boots</a>
+        <a class="chip" href="#orgchart">Org Chart</a>
+        <a class="chip" href="#leadership">Leadership</a>
+        <a class="chip" href="#rules">Golden Rules</a>
+      </nav>
+
+      <input id="search" class="search" placeholder="Search links (e.g., Delta, LMS, Envoy, SOP)..." />
+    </div>
+
+    <div class="pillrow">
+      <span class="pill">Station: IND</span>
+      <span class="pill">Last updated: <span id="lastUpdated"></span></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <section class="card span8">
+      <h2>Start Here (Day 1 Checklist)</h2>
+      <ul class="checklist muted">
+        <li>Confirm badge/access steps and where to report.</li>
+        <li>Log into LMS and verify CBT assignments.</li>
+        <li>Review ramp safety basics + PPE requirements.</li>
+        <li>Save key contacts (Lead / Coordinator / Ops / Safety).</li>
+        <li>Ask your trainer about fueling “golden rules” before first live job.</li>
+      </ul>
+      <div class="note">
+        Tip: If you want this hub to be “employee-only,” don’t host it publicly on GitHub Pages—use SharePoint/Confluence or a protected host.
+      </div>
+    </section>
+
+    <section class="card span4">
+      <h2>Quick Tips</h2>
+      <div class="muted">
+        • Open links in a new tab<br/>
+        • Bookmark this page on your phone<br/>
+        • If a training site won’t load, try a different browser or ask your Lead
+      </div>
+      <div class="warn">
+        Safety first: Never fuel without proper authorization, PPE, and required checks.
+      </div>
+    </section>
+
+    <section class="card span12" id="training">
+      <h2>Training Sites (Quick Links)</h2>
+      <p class="muted">Customer training portals and internal learning resources.</p>
+      <div class="links" id="trainingLinks"></div>
+    </section>
+
+    <section class="card span6" id="policies">
+      <h2>Policies & Procedures</h2>
+      <p class="muted">SOPs, safety info, attendance guidance, and station procedures.</p>
+      <div class="links" id="policyLinks"></div>
+    </section>
+
+    <section class="card span6" id="boots">
+      <h2>Order Work Boots</h2>
+      <p class="muted">Use these links to order required footwear (if applicable).</p>
+      <div class="links" id="bootLinks"></div>
+    </section>
+
+    <section class="card span12" id="orgchart">
+      <h2>Org Chart</h2>
+      <p class="muted">Add your station org chart image or link to the official document.</p>
+      <div class="twoCol">
+        <div class="muted">
+          <strong>Option A:</strong> Link to SharePoint/Drive org chart file.<br/>
+          <strong>Option B:</strong> Put an image in the repo under <code>assets/org-chart.png</code> and display it here.
+        </div>
+        <div>
+          <a class="btn" href="#" target="_blank" rel="noopener">
+            Open Org Chart
+            <span class="tag">Replace this link</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span12" id="leadership">
+      <h2>Leadership & Contacts</h2>
+      <p class="muted">Tap-to-email/tap-to-call works great on phones.</p>
+      <div class="links" id="leadershipLinks"></div>
+    </section>
+
+    <section class="card span12" id="rules">
+      <h2>Golden Rules</h2>
+      <ul class="checklist muted" id="goldenRules"></ul>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  © <span id="year"></span> Menzies New Hire Hub
+</footer>
+
+<script>
+  // ✅ EDIT THIS SECTION (put your real URLs here)
+  const HUB = {
+    training: [
+      { name: "Menzies LMS", url: "https://example.com", tag: "Core CBTs" },
+      { name: "FedEx Training", url: "https://example.com", tag: "Customer" },
+      { name: "Delta Training", url: "https://example.com", tag: "Customer" },
+      { name: "Southwest Training", url: "https://example.com", tag: "Customer" },
+      { name: "SkyWest Training", url: "https://example.com", tag: "Customer" },
+      { name: "Air Wisconsin Training", url: "https://example.com", tag: "Customer" },
+      { name: "Alaska Training", url: "https://example.com", tag: "Customer" },
+      { name: "Envoy Training", url: "https://example.com", tag: "Customer" }
+    ],
+    policies: [
+      { name: "Station SOP Library", url: "https://example.com", tag: "SOPs" },
+      { name: "Safety Reporting", url: "https://example.com", tag: "Process" },
+      { name: "Fueling Basics / Checklist (PDF)", url: "docs/fueling-checklist.pdf", tag: "Download" },
+      { name: "PPE & Uniform Guide (PDF)", url: "docs/ppe-uniform.pdf", tag: "Download" }
+    ],
+    boots: [
+      { name: "Order Work Boots", url: "https://example.com", tag: "New hire" }
+    ],
+    leadership: [
+      { name: "Duty Manager (Email)", url: "mailto:name@company.com", tag: "Replace contact" },
+      { name: "Training Manager (Email)", url: "mailto:name@company.com", tag: "Replace contact" },
+      { name: "Operations (Email)", url: "mailto:name@company.com", tag: "Replace contact" },
+      { name: "Lead/Coordinator Phone", url: "tel:+13175551234", tag: "Replace number" }
+    ],
+    goldenRules: [
+      "Stop if something doesn’t look right—ask a Lead.",
+      "PPE on before stepping on the ramp.",
+      "Never fuel without required checks and authorization.",
+      "Keep situational awareness: cones, wings, engines, vehicles.",
+      "Report hazards, damage, or near-misses immediately."
+    ]
+  };
+
+  function makeBtn(item) {
+    const a = document.createElement("a");
+    a.className = "btn";
+    a.href = item.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.innerHTML = `${item.name}${item.tag ? `<span class="tag">${item.tag}</span>` : ""}`;
+    return a;
+  }
+
+  function renderLinks(containerId, items, filterText = "") {
+    const el = document.getElementById(containerId);
+    el.innerHTML = "";
+    const f = filterText.trim().toLowerCase();
+
+    const filtered = items.filter(x => {
+      if (!f) return true;
+      const hay = (x.name + " " + (x.tag || "") + " " + (x.url || "")).toLowerCase();
+      return hay.includes(f);
+    });
+
+    filtered.forEach(item => el.appendChild(makeBtn(item)));
+    if (!filtered.length) {
+      const div = document.createElement("div");
+      div.className = "muted";
+      div.textContent = "No matches.";
+      el.appendChild(div);
+    }
+  }
+
+  function renderRules(filterText = "") {
+    const el = document.getElementById("goldenRules");
+    el.innerHTML = "";
+    const f = filterText.trim().toLowerCase();
+    const filtered = HUB.goldenRules.filter(r => !f || r.toLowerCase().includes(f));
+    filtered.forEach(rule => {
+      const li = document.createElement("li");
+      li.textContent = rule;
+      el.appendChild(li);
+    });
+    if (!filtered.length) {
+      const li = document.createElement("li");
+      li.textContent = "No matches.";
+      el.appendChild(li);
+    }
+  }
+
+  function renderAll(filterText = "") {
+    renderLinks("trainingLinks", HUB.training, filterText);
+    renderLinks("policyLinks", HUB.policies, filterText);
+    renderLinks("bootLinks", HUB.boots, filterText);
+    renderLinks("leadershipLinks", HUB.leadership, filterText);
+    renderRules(filterText);
+  }
+
+  document.getElementById("search").addEventListener("input", (e) => {
+    renderAll(e.target.value);
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("lastUpdated").textContent = new Date().toLocaleDateString();
+  renderAll();
+</script>
+</body>
+</html>
